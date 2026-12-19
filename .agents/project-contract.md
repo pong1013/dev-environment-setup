@@ -2,8 +2,9 @@
 
 ## Verification
 
-- Status: `complete`
+- Status: complete
 - Verification seam: this repository exposes only complete verification; it has no bootstrap verification seam.
+- Complete verification: `make verify`
 - Complete verification command: `make verify`
 - Success contract: after every deterministic check succeeds, verification emits the exact standalone stdout line `HARNESS_VERIFICATION_STATUS=complete`.
 - Failure contract: verification exits non-zero without emitting the completion status when any check fails.
