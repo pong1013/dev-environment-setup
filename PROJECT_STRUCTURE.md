@@ -32,7 +32,6 @@ generated/envs/<環境名稱>/（執行後產生，不納入 Git）
 ```text
 dev-environment-setup/
 ├── .agents/
-│   ├── project-contract.md         # AI workflow 的 repository 驗證與交付契約
 │   ├── runs/                       # 本機暫存 checkpoint；被 Git 忽略且不具權威性
 │   └── skills/                     # Repository 專用的 AI 工作流程
 ├── .github/workflows/              # Push 與 PR 的自動驗證
@@ -57,7 +56,7 @@ dev-environment-setup/
 │   └── devcontainer/
 ├── generated/                      # 執行時產生的環境資料；預設不存在且被 Git 忽略
 ├── .gitignore
-├── AGENTS.md                       # 短小、常駐的 repository 工作規則
+├── AGENTS.md                       # 工作規則、驗證與交付政策
 ├── install.sh
 ├── LICENSE
 ├── Makefile
@@ -146,7 +145,7 @@ CLI 操作示範動畫，由英文與繁體中文 README 引用；不參與程�
 
 ## `.agents/`：AI workflow 控制與能力
 
-### `.agents/project-contract.md`
+### `AGENTS.md`
 
 定義 repository 的完整驗證 seam、知識來源、GitHub work artifacts、workspace 規則與 pull-request delivery policy，供 AI workflow 各階段共用。
 

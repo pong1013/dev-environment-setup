@@ -36,19 +36,19 @@ assert_file_contains() {
   fi
 }
 
-contract="${SOURCE_DIR}/.agents/project-contract.md"
-if [[ -f "${contract}" ]]; then
-  pass "Project Contract exists at the canonical path"
+policy="${SOURCE_DIR}/AGENTS.md"
+if [[ -f "${policy}" ]]; then
+  pass "Project policy exists at the canonical path"
 else
-  fail "Project Contract exists at the canonical path"
+  fail "Project policy exists at the canonical path"
 fi
 
 for section in Verification Knowledge "Work artifacts" Workspace Delivery; do
-  assert_file_contains "${contract}" "## ${section}" "Project Contract defines ${section} policy"
+  assert_file_contains "${policy}" "## ${section}" "Project policy defines ${section} policy"
 done
-assert_file_contains "${contract}" 'only complete verification' "Project Contract exposes only complete verification"
-assert_file_contains "${contract}" 'no bootstrap verification seam' "Project Contract exposes no bootstrap verification seam"
-assert_file_contains "${contract}" '`make verify`' "Project Contract names the complete verification command"
+assert_file_contains "${policy}" 'only complete verification' "Project policy exposes only complete verification"
+assert_file_contains "${policy}" 'no bootstrap verification seam' "Project policy exposes no bootstrap verification seam"
+assert_file_contains "${policy}" '`make verify`' "Project policy names the complete verification command"
 
 assert_file_contains "${SOURCE_DIR}/AGENTS.md" '`docs/agents/issue-tracker.md`' "AGENTS routes to the issue tracker contract"
 assert_file_contains "${SOURCE_DIR}/AGENTS.md" '`docs/agents/domain.md`' "AGENTS routes to the domain documentation contract"
@@ -66,9 +66,9 @@ assert_file_contains "${domain}" '`docs/adr/`' "domain routing discovers archite
 assert_file_contains "${domain}" 'proceed silently' "absent lazy domain documents do not block work"
 assert_file_contains "${domain}" '`$domain-modeling`' "domain documents are created only after decisions are resolved"
 
-assert_file_contains "${contract}" '`.agents/runs/`' "Project Contract identifies the checkpoint path"
-assert_file_contains "${contract}" 'disposable local state' "Project Contract marks checkpoints as disposable"
-assert_file_contains "${contract}" 'never authoritative evidence of approval' "Project Contract makes checkpoints non-authoritative"
+assert_file_contains "${policy}" '`.agents/runs/`' "Project policy identifies the checkpoint path"
+assert_file_contains "${policy}" 'disposable local state' "Project policy marks checkpoints as disposable"
+assert_file_contains "${policy}" 'never authoritative evidence of approval' "Project policy makes checkpoints non-authoritative"
 
 if git -C "${SOURCE_DIR}" check-ignore -q -- .agents/runs/example-checkpoint.json; then
   pass "workflow checkpoints are ignored"
@@ -76,10 +76,10 @@ else
   fail "workflow checkpoints are ignored"
 fi
 
-if git -C "${SOURCE_DIR}" check-ignore -q -- .agents/project-contract.md; then
-  fail "Project Contract remains version controlled"
+if git -C "${SOURCE_DIR}" check-ignore -q -- AGENTS.md; then
+  fail "Project policy remains version controlled"
 else
-  pass "Project Contract remains version controlled"
+  pass "Project policy remains version controlled"
 fi
 
 verify_fixture="${TEST_TMP}/verify-repo"
@@ -90,7 +90,6 @@ mkdir -p \
   "${verify_fixture}/tests"
 cp "${SOURCE_DIR}/.gitignore" "${verify_fixture}/.gitignore"
 cp "${SOURCE_DIR}/AGENTS.md" "${verify_fixture}/AGENTS.md"
-cp "${SOURCE_DIR}/.agents/project-contract.md" "${verify_fixture}/.agents/project-contract.md"
 cp "${SOURCE_DIR}/docs/agents/issue-tracker.md" "${verify_fixture}/docs/agents/issue-tracker.md"
 cp "${SOURCE_DIR}/docs/agents/domain.md" "${verify_fixture}/docs/agents/domain.md"
 cp "${SOURCE_DIR}/scripts/validate-ai-workflow.sh" "${verify_fixture}/scripts/validate-ai-workflow.sh"

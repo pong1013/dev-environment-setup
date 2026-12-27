@@ -89,7 +89,7 @@ assert_not_full_workflow_copy "${chinese_readme}" \
   "Traditional Chinese README refers upstream instead of reproducing the full workflow"
 
 for documented_path in \
-  '.agents/project-contract.md' \
+  'AGENTS.md' \
   'docs/agents/issue-tracker.md' \
   'docs/agents/domain.md' \
   '.agents/runs/' \
