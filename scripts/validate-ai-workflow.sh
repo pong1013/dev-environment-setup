@@ -60,7 +60,6 @@ actual_repository="$(github_repository_from_remote "${origin_url}")"
 
 required_files=(
   AGENTS.md
-  .agents/project-contract.md
   docs/agents/issue-tracker.md
   docs/agents/domain.md
 )
@@ -69,15 +68,15 @@ for relative_path in "${required_files[@]}"; do
 done
 
 for section in Verification Knowledge "Work artifacts" Workspace Delivery; do
-  require_literal .agents/project-contract.md "## ${section}" "Project Contract is missing the ${section} section"
+  require_literal AGENTS.md "## ${section}" "Project policy is missing the ${section} section"
 done
-require_literal .agents/project-contract.md '`make verify`' "Project Contract does not name the complete verification command"
-require_literal .agents/project-contract.md 'HARNESS_VERIFICATION_STATUS=complete' "Project Contract does not define the completion marker"
-require_literal .agents/project-contract.md '`docs/agents/issue-tracker.md`' "Project Contract does not route issue tracker knowledge"
-require_literal .agents/project-contract.md '`docs/agents/domain.md`' "Project Contract does not route domain knowledge"
-require_literal .agents/project-contract.md '`.agents/runs/`' "Project Contract does not define workflow checkpoint policy"
-require_literal .agents/project-contract.md 'disposable' "Project Contract does not describe workflow checkpoints as disposable"
-require_literal .agents/project-contract.md 'never authoritative' "Project Contract does not describe workflow checkpoints as non-authoritative"
+require_literal AGENTS.md '`make verify`' "Project policy does not name the complete verification command"
+require_literal AGENTS.md 'HARNESS_VERIFICATION_STATUS=complete' "Project policy does not define the completion marker"
+require_literal AGENTS.md '`docs/agents/issue-tracker.md`' "Project policy does not route issue tracker knowledge"
+require_literal AGENTS.md '`docs/agents/domain.md`' "Project policy does not route domain knowledge"
+require_literal AGENTS.md '`.agents/runs/`' "Project policy does not define workflow checkpoint policy"
+require_literal AGENTS.md 'disposable' "Project policy does not describe workflow checkpoints as disposable"
+require_literal AGENTS.md 'never authoritative' "Project policy does not describe workflow checkpoints as non-authoritative"
 
 require_literal AGENTS.md '`docs/agents/issue-tracker.md`' "AGENTS.md does not route to the issue tracker contract"
 require_literal AGENTS.md '`docs/agents/domain.md`' "AGENTS.md does not route to the domain documentation contract"
@@ -89,8 +88,8 @@ require_literal docs/agents/domain.md 'proceed silently' "domain routing does no
 
 git -C "${ROOT_DIR}" check-ignore -q -- .agents/runs/validation-checkpoint.json ||
   fail ".agents/runs/ is not ignored"
-if git -C "${ROOT_DIR}" check-ignore -q -- .agents/project-contract.md; then
-  fail ".agents/project-contract.md must remain version controlled"
+if git -C "${ROOT_DIR}" check-ignore -q -- AGENTS.md; then
+  fail "AGENTS.md must remain version controlled"
 fi
 
 echo "AI workflow integration validated for ${EXPECTED_REPOSITORY}."
